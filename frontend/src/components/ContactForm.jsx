@@ -2,18 +2,22 @@ import { useState, useEffect } from "react";
 
 const ContactForm = ({
   onSubmit,
-  initialData = {},
+  initialData = null,
   buttonText = "Save Contact",
 }) => {
-  const [formData, setFormData] = useState({
+  const defaultFormData = {
     name: "",
     email: "",
     phone: "",
     company: "",
     address: "",
-  });
+  };
+
+  const [formData, setFormData] = useState(defaultFormData);
 
   useEffect(() => {
+    if (!initialData || Object.keys(initialData).length === 0) return;
+
     setFormData({
       name: initialData.name || "",
       email: initialData.email || "",
