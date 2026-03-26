@@ -27,8 +27,8 @@ const ContactForm = ({
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
+    setFormData((prevState) => ({
+      ...prevState,
       [name]: value,
     }));
   };
@@ -46,68 +46,49 @@ const ContactForm = ({
 
   return (
     <form className="form" onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="name">Full Name *</label>
-        <input
-          id="name"
-          type="text"
-          name="name"
-          placeholder="Enter full name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-      </div>
+      <input
+        type="text"
+        name="name"
+        placeholder="Full Name"
+        value={formData.name}
+        onChange={handleChange}
+        disabled={false}
+      />
 
-      <div>
-        <label htmlFor="email">Email *</label>
-        <input
-          id="email"
-          type="email"
-          name="email"
-          placeholder="Enter email address"
-          value={formData.email}
-          onChange={handleChange}
-          required
-        />
-      </div>
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        value={formData.email}
+        onChange={handleChange}
+        disabled={false}
+      />
 
-      <div>
-        <label htmlFor="phone">Phone *</label>
-        <input
-          id="phone"
-          type="tel"
-          name="phone"
-          placeholder="Enter phone number"
-          value={formData.phone}
-          onChange={handleChange}
-          required
-        />
-      </div>
+      <input
+        type="text"
+        name="phone"
+        placeholder="Phone"
+        value={formData.phone}
+        onChange={handleChange}
+        disabled={false}
+      />
 
-      <div>
-        <label htmlFor="company">Company</label>
-        <input
-          id="company"
-          type="text"
-          name="company"
-          placeholder="Enter company name"
-          value={formData.company}
-          onChange={handleChange}
-        />
-      </div>
+      <input
+        type="text"
+        name="company"
+        placeholder="Company"
+        value={formData.company}
+        onChange={handleChange}
+        disabled={false}
+      />
 
-      <div>
-        <label htmlFor="address">Address</label>
-        <textarea
-          id="address"
-          name="address"
-          placeholder="Enter address"
-          value={formData.address}
-          onChange={handleChange}
-          rows="3"
-        />
-      </div>
+      <textarea
+        name="address"
+        placeholder="Address"
+        value={formData.address}
+        onChange={handleChange}
+        disabled={false}
+      ></textarea>
 
       <button type="submit">{buttonText}</button>
     </form>
