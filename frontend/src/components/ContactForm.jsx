@@ -14,29 +14,26 @@ const ContactForm = ({
   });
 
   useEffect(() => {
-    if (initialData && Object.keys(initialData).length > 0) {
-      setFormData({
-        name: initialData.name || "",
-        email: initialData.email || "",
-        phone: initialData.phone || "",
-        company: initialData.company || "",
-        address: initialData.address || "",
-      });
-    }
+    setFormData({
+      name: initialData.name || "",
+      email: initialData.email || "",
+      phone: initialData.phone || "",
+      company: initialData.company || "",
+      address: initialData.address || "",
+    });
   }, [initialData]);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevState) => ({
-      ...prevState,
-      [name]: value,
-    }));
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim()) {
+    if (!formData.name || !formData.email || !formData.phone) {
       alert("Name, Email and Phone are required");
       return;
     }
@@ -52,7 +49,6 @@ const ContactForm = ({
         placeholder="Full Name"
         value={formData.name}
         onChange={handleChange}
-        disabled={false}
       />
 
       <input
@@ -61,7 +57,6 @@ const ContactForm = ({
         placeholder="Email"
         value={formData.email}
         onChange={handleChange}
-        disabled={false}
       />
 
       <input
@@ -70,7 +65,6 @@ const ContactForm = ({
         placeholder="Phone"
         value={formData.phone}
         onChange={handleChange}
-        disabled={false}
       />
 
       <input
@@ -79,7 +73,6 @@ const ContactForm = ({
         placeholder="Company"
         value={formData.company}
         onChange={handleChange}
-        disabled={false}
       />
 
       <textarea
@@ -87,7 +80,6 @@ const ContactForm = ({
         placeholder="Address"
         value={formData.address}
         onChange={handleChange}
-        disabled={false}
       ></textarea>
 
       <button type="submit">{buttonText}</button>
